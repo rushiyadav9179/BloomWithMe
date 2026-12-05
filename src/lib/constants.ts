@@ -32,6 +32,7 @@ export interface Product {
   name: string;
   category: Exclude<Category, 'All'>;
   image: string;
+  images?: string[];
   description: string;
   priceRange: string;
   tags: string[];

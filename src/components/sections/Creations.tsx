@@ -7,13 +7,26 @@ import { DotPattern, TinyFlower } from '../doodles/Doodles';
 
 export function Creations() {
   const [activeCategory, setActiveCategory] = useState<Category>('All');
+  const [searchQuery, setSearchQuery] = useState('');
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
-  const filteredProducts =
-    activeCategory === 'All'
-      ? PRODUCTS
-      : PRODUCTS.filter((p) => p.category === activeCategory);
+  const query = searchQuery.trim().toLowerCase();
+
+  const filteredProducts = PRODUCTS.filter((product) => {
+    const matchesCategory =
+      activeCategory === 'All' || product.category === activeCategory;
+
+    const searchableText = [
+      product.name,
+      product.category,
+      product.description,
+      ...product.tags,
+    ].join(' ').toLowerCase();
+
+    return matchesCategory && searchableText.includes(query);
+  });
+
 
   return (
     <section
@@ -21,7 +34,7 @@ export function Creations() {
       data-section="creations"
       ref={ref}
       className="relative py-24 lg:py-32 overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #fdf8f0 0%, #fef9ee 100%)' }}
+      style={{ background: 'linear-gradient(180deg, #FFF9EF 0%, #FFF0F5 55%, #FFF9EF 100%)' }}
     >
       {/* Subtle background bloom */}
       <div
@@ -49,14 +62,36 @@ export function Creations() {
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
             The{' '}
-            <em className="italic text-[#f97316]">Creations</em>
+            <em className="italic text-rose-dark">Creations</em>
           </h2>
           <DotPattern className="mx-auto mt-5" color="#f4c430" />
         </motion.div>
 
-        {/* Category tabs */}
+                {/* Product search */}
+        <div className="max-w-md mx-auto mb-6">
+          <div className="flex items-center gap-3 bg-white rounded-full border border-rose/30 shadow-sm px-5 py-3 focus-within:border-rose focus-within:ring-2 focus-within:ring-rose/20 transition-all duration-200">
+            <input
+              type="text"
+              aria-label="Search creations"
+              placeholder="Find your perfect bloom..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full min-w-0 bg-transparent text-sm text-chocolate !outline-none !ring-0 border-0 placeholder:text-chocolate-light/60"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="text-xs font-semibold text-rose-dark"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+        </div>
+{/* Category tabs */}
         <motion.div
-          className="flex flex-wrap gap-2 justify-center mb-12"
+          className="flex flex-wrap gap-2 justify-center mb-6"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.2 }}
@@ -65,10 +100,11 @@ export function Creations() {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
+              aria-pressed={activeCategory === cat}
               className={`relative font-sans text-sm font-medium px-5 py-2.5 rounded-full border-2 transition-all duration-300 ${
                 activeCategory === cat
-                  ? 'bg-[#4a2c0a] text-[#fdf8f0] border-[#4a2c0a] shadow-md'
-                  : 'bg-white text-[#7c4a1e] border-[#f4c430]/40 hover:border-[#f4c430] hover:bg-[#fde68a]/20'
+                  ? 'bg-petal text-chocolate border-rose shadow-sm'
+                  : 'bg-white text-chocolate-light border-sunflower/40 hover:border-rose hover:bg-petal/20'
               }`}
             >
               {cat}
@@ -87,10 +123,35 @@ export function Creations() {
         </motion.div>
 
         {/* Product grid — editorial masonry style */}
-        <AnimatePresence mode="wait">
+                {/* Product results */}
+        <p aria-live="polite" className="text-center text-sm text-chocolate-light mb-8">
+          {filteredProducts.length} {filteredProducts.length === 1 ? 'creation' : 'creations'} found
+        </p>
+
+        {filteredProducts.length === 0 && (
+          <div className="bloom-card max-w-lg mx-auto text-center p-10">
+            <h3 className="font-display text-2xl text-chocolate mb-3">
+              No blooms found
+            </h3>
+            <p className="text-sm text-chocolate-light mb-5">
+              Try another search or explore our custom creations.
+            </p>
+            <button
+              type="button"
+              className="bloom-button"
+              onClick={() => {
+                setSearchQuery('');
+                setActiveCategory('All');
+              }}
+            >
+              Explore All Creations
+            </button>
+          </div>
+        )}
+<AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
