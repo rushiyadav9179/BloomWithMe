@@ -1,4 +1,6 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { ZoomIn } from 'lucide-react';
+import { GalleryLightbox } from './GalleryLightbox';
 import { motion, useInView } from 'framer-motion';
 import { InstagramIcon } from '../icons/Icons';
 import { BRAND } from '../../lib/constants';
@@ -14,6 +16,7 @@ const galleryItems = [
 ];
 
 export function InstagramGallery() {
+  const [activePhoto, setActivePhoto] = useState<number | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
@@ -68,9 +71,12 @@ export function InstagramGallery() {
           transition={{ duration: 0.7, delay: 0.3 }}
         >
           {galleryItems.map((item, i) => (
-            <motion.div
+            <motion.button
               key={i}
-              className="relative group break-inside-avoid rounded-2xl overflow-hidden cursor-pointer"
+              type="button"
+              aria-label={`View ${item.alt}`}
+              onClick={() => setActivePhoto(i)}
+              className="relative group block w-full text-left break-inside-avoid rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-xl transition-shadow"
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 + i * 0.1 }}
@@ -79,16 +85,21 @@ export function InstagramGallery() {
               <img
                 src={item.image}
                 alt={item.alt}
-                className="w-full object-cover block"
+                className="w-full object-cover block transition-transform duration-500 group-hover:scale-105"
                 style={{ aspectRatio: item.size === 'tall' ? '3/4' : '1/1' }}
                 loading="lazy"
               />
 
+              {/* Photo preview indicator */}
+              <div className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 flex items-center justify-center text-chocolate shadow-sm">
+                <ZoomIn size={17} />
+              </div>
+
               {/* Hover overlay */}
               <motion.div
-                className="absolute inset-0 bg-[#4a2c0a]/60 flex items-end justify-between p-4"
-                initial={{ opacity: 0 }}
-                whileHover={{ opacity: 1 }}
+                className="absolute inset-0 bg-gradient-to-t from-[#4a2c0a]/80 via-transparent to-transparent flex items-end justify-between p-4 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300"
+
+
                 transition={{ duration: 0.2 }}
               >
                 <span
@@ -102,7 +113,7 @@ export function InstagramGallery() {
                   <StarDoodle size={14} color="#f4c430" />
                 </div>
               </motion.div>
-            </motion.div>
+            </motion.button>
           ))}
         </motion.div>
 
@@ -117,7 +128,7 @@ export function InstagramGallery() {
             href={BRAND.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#4a2c0a] text-[#fdf8f0] font-sans font-medium px-8 py-4 rounded-full hover:bg-[#f97316] transition-all duration-300 hover:scale-105 text-base"
+            className="inline-flex items-center gap-2 bg-[#4a2c0a] text-[#fdf8f0] font-sans font-medium px-8 py-4 rounded-full hover:bg-[#7c4a1e] shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-base"
           >
             <InstagramIcon size={18} />
             See more on Instagram
@@ -130,6 +141,14 @@ export function InstagramGallery() {
           </p>
         </motion.div>
       </div>
+      {activePhoto !== null && (
+        <GalleryLightbox
+          items={galleryItems}
+          index={activePhoto}
+          onChange={setActivePhoto}
+          onClose={() => setActivePhoto(null)}
+        />
+      )}
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { TinyFlower, StarDoodle, HeartDoodle, DaisyDoodle, ThreadLine, DotPattern } from '../doodles/Doodles';
 
@@ -36,6 +36,7 @@ const annotations = [
 ];
 
 export function Maker() {
+  const [photoUnavailable, setPhotoUnavailable] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
@@ -44,7 +45,7 @@ export function Maker() {
       id="maker"
       data-section="maker"
       ref={ref}
-      className="relative py-24 lg:py-32 overflow-hidden bg-[#fdf8f0]"
+      className="relative py-24 lg:py-32 overflow-hidden bg-gradient-to-br from-[#FFF9EF] via-[#FFF0F5] to-[#FFF9EF]"
     >
       {/* Soft blob */}
       <div
@@ -53,7 +54,7 @@ export function Maker() {
       />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
 
           {/* Left — Image + annotations */}
           <motion.div
@@ -62,18 +63,28 @@ export function Maker() {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="relative w-72 h-80 md:w-80 md:h-96">
+            <div className="relative w-64 h-80 sm:w-72 md:w-80 md:h-96">
               {/* Frame */}
-              <div className="absolute inset-0 rounded-[2rem] border-2 border-[#f4c430]/30 bg-[#fdf8f0]" />
-              <div className="absolute inset-3 rounded-[1.5rem] overflow-hidden bg-[#fef9ee] border border-[#f4c430]/20">
-                <CreatorSilhouette />
+              <div className="absolute inset-0 rounded-[2rem] border-2 border-rose/30 bg-white shadow-xl shadow-rose/10" />
+              <div className="absolute inset-3 rounded-[1.5rem] overflow-hidden bg-[#FFF5E5] border border-rose/20">
+                {photoUnavailable ? (
+                  <CreatorSilhouette />
+                ) : (
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/maker.jpg`}
+                    alt="The creator behind Bloom With Me"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                    onError={() => setPhotoUnavailable(true)}
+                  />
+                )}
               </div>
 
               {/* Floating handwritten annotations */}
               {annotations.map((ann, i) => (
                 <motion.div
                   key={i}
-                  className="absolute whitespace-nowrap"
+                  className="absolute whitespace-nowrap hidden sm:block"
                   style={{ left: ann.x, top: ann.y }}
                   animate={{ y: [0, -6, 0] }}
                   transition={{ duration: 3 + i, repeat: Infinity, delay: i * 0.7, ease: 'easeInOut' }}
@@ -133,7 +144,7 @@ export function Maker() {
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
               Hi, I'm the person behind{' '}
-              <em className="italic text-[#f97316]">every little bloom.</em>
+              <em className="italic text-rose-dark">every little bloom.</em>
             </h2>
 
             <DotPattern color="#f4c430" />
@@ -155,12 +166,12 @@ export function Maker() {
             </div>
 
             {/* Handwritten personal note */}
-            <div className="bg-[#fde68a]/30 border border-[#f4c430]/30 rounded-2xl p-5 relative">
+            <div className="bg-gradient-to-br from-[#FFF5D6] to-[#FFE8EF] border border-rose/20 rounded-2xl p-6 relative shadow-sm">
               <div className="absolute -top-3 left-5">
                 <TinyFlower size={24} petalColor="#f4c430" centerColor="#4a2c0a" />
               </div>
               <p
-                className="font-handwritten text-xl text-[#f97316] leading-relaxed"
+                className="font-handwritten text-xl text-rose-dark leading-relaxed"
                 style={{ fontFamily: "'Dancing Script', cursive" }}
               >
                 "Making something for you isn't just a transaction — it's me putting a little piece
@@ -182,7 +193,7 @@ export function Maker() {
               href="https://instagram.com/bloomwithme22"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-sans text-sm text-[#f97316] hover:text-[#4a2c0a] transition-colors font-medium"
+              className="inline-flex self-start items-center gap-2 font-sans text-sm font-semibold text-chocolate bg-petal border border-rose/30 px-6 py-3.5 rounded-full hover:bg-rose/30 hover:shadow-md transition-all duration-300"
             >
               <StarDoodle size={14} color="#f97316" />
               Follow the journey @bloomwithme22

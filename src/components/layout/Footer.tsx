@@ -1,4 +1,4 @@
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, ArrowUp } from 'lucide-react';
 import { InstagramIcon } from '../icons/Icons';
 import { BRAND } from '../../lib/constants';
 import { TinyFlower, DaisyDoodle, StarDoodle, HeartDoodle } from '../doodles/Doodles';
@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer
       className="relative overflow-hidden pt-16 pb-8"
-      style={{ background: '#f4c430' }}
+      style={{ background: 'linear-gradient(135deg, #F4C430 0%, #FFE58F 55%, #F4C430 100%)' }}
     >
       {/* Decorative top border */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-[#4a2c0a]/10" />
@@ -29,7 +29,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
 
         {/* Main footer content */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-16 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-16 mb-12">
 
           {/* Brand */}
           <div className="flex flex-col gap-4">
@@ -65,6 +65,7 @@ export function Footer() {
             </h4>
             {[
               { label: 'Creations', href: '#creations' },
+              { label: 'Pick Your Bloom', href: '#pick' },
               { label: 'About the Maker', href: '#maker' },
               { label: 'Custom Orders', href: '#custom' },
               { label: 'Our Story', href: '#story' },
@@ -94,7 +95,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="
-                hidden md:flex items-center gap-2
+                group inline-flex self-start items-center gap-2
                 relative
                 px-5 py-2.5
                 rounded-full
@@ -137,13 +138,11 @@ export function Footer() {
               </span>
             </a>
             <a
-              href={BRAND.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#custom"
               className="flex items-center gap-2 font-sans text-sm text-[#4a2c0a]/80 hover:text-[#4a2c0a] transition-colors"
             >
               <MessageCircle size={16} />
-              WhatsApp Order / Enquiry
+              Request a Custom Creation
             </a>
             <div className="mt-2">
               <p
@@ -162,9 +161,26 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Back to top */}
+        <div className="flex justify-center mb-8">
+          <button
+            type="button"
+            onClick={() => window.scrollTo({
+              top: 0,
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'auto'
+                : 'smooth',
+            })}
+            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/50 border border-[#4a2c0a]/15 text-sm font-medium text-chocolate hover:bg-white transition-all duration-300"
+          >
+            <ArrowUp size={16} className="group-hover:-translate-y-1 transition-transform" />
+            Back to Top
+          </button>
+        </div>
+
         {/* Bottom bar */}
         <div className="border-t border-[#4a2c0a]/20 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
-          <p className="font-sans text-xs text-[#4a2c0a]/50">
+          <p className="font-sans text-xs text-[#4a2c0a]/80">
             © {new Date().getFullYear()} Bloom With Me. All creations handmade with 💛
           </p>
           <div className="flex items-center gap-2">

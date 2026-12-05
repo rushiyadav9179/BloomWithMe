@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { InstagramIcon } from '../icons/Icons';
@@ -21,6 +21,36 @@ const customTags = [
 ];
 
 export function CustomCreations() {
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [details, setDetails] = useState('');
+  const [budget, setBudget] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  function toggleTag(tag: string) {
+    setCopied(false);
+    setSelectedTags((current) =>
+      current.includes(tag)
+        ? current.filter((item) => item !== tag)
+        : [...current, tag]
+    );
+  }
+
+  const requestMessage = [
+    'Hi Bloom With Me! I would love a custom creation.',
+    selectedTags.length ? `Interested in: ${selectedTags.join(', ')}` : '',
+    budget ? `Budget: ${budget}` : '',
+    details.trim() ? `My idea: ${details.trim()}` : '',
+  ].filter(Boolean).join('\n\n');
+
+  async function copyRequest() {
+    try {
+      await navigator.clipboard.writeText(requestMessage);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+      window.alert('Unable to copy automatically. Please copy the request preview manually.');
+    }
+  }
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
@@ -85,22 +115,29 @@ export function CustomCreations() {
           transition={{ duration: 0.8, delay: 0.3 }}
         >
           {customTags.map((tag, i) => (
-            <motion.span
+            <motion.button
               key={tag}
-              className="font-sans text-sm text-[#4a2c0a] bg-white/80 border border-[#f4c430]/40 px-4 py-2 rounded-full shadow-sm cursor-default"
+              type="button"
+              aria-pressed={selectedTags.includes(tag)}
+              onClick={() => toggleTag(tag)}
+              className={`font-sans text-sm px-4 py-2.5 rounded-full border-2 shadow-sm cursor-pointer transition-colors ${
+                selectedTags.includes(tag)
+                  ? 'bg-petal border-rose text-chocolate'
+                  : 'bg-white/80 border-sunflower/30 text-chocolate hover:bg-petal/30'
+              }`}
               initial={{ opacity: 0, scale: 0.8 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.4, delay: 0.3 + i * 0.05 }}
-              whileHover={{ scale: 1.08, background: '#fde68a', borderColor: '#f97316' }}
+              whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
             >
               {tag}
-            </motion.span>
+            </motion.button>
           ))}
         </motion.div>
 
         {/* CTA block */}
         <motion.div
-          className="bg-white/60 backdrop-blur-sm rounded-3xl border border-[#f4c430]/30 p-10 lg:p-14 text-center relative"
+          className="bg-white/80 backdrop-blur-sm rounded-3xl border border-rose/20 p-5 sm:p-10 lg:p-14 text-center relative shadow-xl shadow-rose/10"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.5 }}
@@ -127,16 +164,71 @@ export function CustomCreations() {
             Ready to bloom together? 🌸
           </p>
 
+          <div className="max-w-xl mx-auto text-left space-y-5 mb-8">
+            <div>
+              <label htmlFor="custom-details" className="block text-sm font-semibold text-chocolate mb-2">
+                Tell us about your dream creation
+              </label>
+              <textarea
+                id="custom-details"
+                rows={4}
+                maxLength={1000}
+                value={details}
+                onChange={(event) => {
+                  setDetails(event.target.value);
+                  setCopied(false);
+                }}
+                placeholder="Your favourite flowers, colours, occasion or any special idea..."
+                className="w-full rounded-2xl border border-rose/30 bg-white p-4 text-sm text-chocolate resize-y"
+              />
+              <p className="text-xs text-chocolate-light text-right mt-1">
+                {details.length}/1000
+              </p>
+            </div>
+
+            <div>
+              <label htmlFor="custom-budget" className="block text-sm font-semibold text-chocolate mb-2">
+                Your budget (optional)
+              </label>
+              <select
+                id="custom-budget"
+                value={budget}
+                onChange={(event) => {
+                  setBudget(event.target.value);
+                  setCopied(false);
+                }}
+                className="w-full rounded-xl border border-rose/30 bg-white p-3.5 text-sm text-chocolate"
+              >
+                <option value="">Select your budget</option>
+                <option value="Under ₹300">Under ₹300</option>
+                <option value="₹300 - ₹500">₹300 - ₹500</option>
+                <option value="₹500 - ₹1000">₹500 - ₹1000</option>
+                <option value="Above ₹1000">Above ₹1000</option>
+                <option value="Flexible">Flexible budget</option>
+              </select>
+            </div>
+
+            {(selectedTags.length > 0 || details.trim() || budget) && (
+              <div className="rounded-2xl bg-[#FFF9EF] border border-rose/20 p-4">
+                <p className="text-sm font-semibold text-chocolate mb-2">
+                  Your custom request
+                </p>
+                <p className="text-sm text-chocolate-light whitespace-pre-wrap break-words">
+                  {requestMessage}
+                </p>
+              </div>
+            )}
+          </div>
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href={BRAND.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 bg-[#4a2c0a] text-[#fdf8f0] font-sans font-medium px-8 py-4 rounded-full hover:bg-[#f97316] transition-all duration-300 hover:scale-105 text-base"
+            <button
+              type="button"
+              onClick={copyRequest}
+              className="flex items-center justify-center gap-2 bg-[#4a2c0a] text-[#fdf8f0] font-sans font-medium px-8 py-4 rounded-full hover:bg-[#7c4a1e] transition-all duration-300 text-base"
             >
               <MessageCircle size={18} />
-              Create Something Custom
-            </a>
+              {copied ? 'Request Copied!' : 'Copy My Request'}
+            </button>
             <a
               href={BRAND.instagram}
               target="_blank"
@@ -152,7 +244,7 @@ export function CustomCreations() {
             className="font-handwritten text-sm text-[#7c4a1e] mt-6"
             style={{ fontFamily: "'Dancing Script', cursive" }}
           >
-            I usually reply within 24 hours ✨
+            Copy your request, open Instagram and paste it into our chat. ✨
           </p>
         </motion.div>
       </div>

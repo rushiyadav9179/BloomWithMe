@@ -1,3 +1,4 @@
+import { CreationCard } from './CreationCard';
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { PRODUCTS, BLOOM_OPTIONS } from '../../lib/constants';
@@ -25,7 +26,7 @@ export function PickYourBloom() {
       id="pick"
       data-section="pick-your-bloom"
       ref={ref}
-      className="relative py-24 lg:py-32 overflow-hidden bg-[#4a2c0a]"
+      className="relative py-24 lg:py-32 overflow-hidden bg-gradient-to-br from-[#3B210C] via-[#5C3517] to-[#4A2C0A]"
     >
       {/* Floating decorations on dark bg */}
       <motion.div
@@ -96,6 +97,8 @@ export function PickYourBloom() {
             return (
               <motion.button
                 key={option.id}
+                type="button"
+                aria-pressed={isActive}
                 onClick={() => setSelected(isActive ? null : option.label)}
                 className="relative flex flex-col items-center text-center p-6 rounded-2xl border-2 transition-all duration-300 cursor-pointer"
                 style={{
@@ -145,6 +148,22 @@ export function PickYourBloom() {
           })}
         </motion.div>
 
+        {/* Selection summary */}
+        {selected && (
+          <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
+            <p aria-live="polite" className="text-sm text-[#fde68a]">
+              {relevantProducts.length} matching creations for you
+            </p>
+            <button
+              type="button"
+              onClick={() => setSelected(null)}
+              className="px-4 py-2 rounded-full border border-[#f4c430]/40 text-xs text-[#fde68a] hover:bg-white/10 transition-colors"
+            >
+              Reset selection
+            </button>
+          </div>
+        )}
+
         {/* Filtered results */}
         <AnimatePresence>
           {selected && relevantProducts.length > 0 && (
@@ -162,36 +181,12 @@ export function PickYourBloom() {
                 Here's what we'd recommend for you 🌻
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {relevantProducts.map((product) => (
-                  <motion.div
+                {relevantProducts.map((product, index) => (
+                  <CreationCard
                     key={product.id}
-                    className="bg-white/10 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 hover:bg-white/15 transition-all"
-                    whileHover={{ scale: 1.02 }}
-                  >
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="w-full h-48 object-cover"
-                      loading="lazy"
-                    />
-                    <div className="p-4">
-                      <h4
-                        className="font-display text-lg text-[#fde68a] font-medium"
-                        style={{ fontFamily: "'Playfair Display', serif" }}
-                      >
-                        {product.name}
-                      </h4>
-                      <p className="font-sans text-sm text-[#fdf8f0]/70 mt-1 line-clamp-2">
-                        {product.description}
-                      </p>
-                      <p
-                        className="font-handwritten text-base text-[#f4c430] mt-2"
-                        style={{ fontFamily: "'Dancing Script', cursive" }}
-                      >
-                        {product.priceRange}
-                      </p>
-                    </div>
-                  </motion.div>
+                    product={product}
+                    index={index}
+                  />
                 ))}
               </div>
             </motion.div>

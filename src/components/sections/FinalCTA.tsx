@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
-import { BRAND } from '../../lib/constants';
+
 import { TinyFlower, StarDoodle, HeartDoodle, DaisyDoodle, ThreadLine } from '../doodles/Doodles';
 
 // Big decorative flower for the final CTA
@@ -52,7 +52,7 @@ export function FinalCTA() {
       data-section="final-cta"
       ref={ref}
       className="relative py-24 lg:py-36 overflow-hidden"
-      style={{ background: 'linear-gradient(160deg, #fde68a 0%, #fdf8f0 40%, #fce4ef 100%)' }}
+      style={{ background: 'linear-gradient(145deg, #FFE58F 0%, #FFF9EF 45%, #FCE4EF 100%)' }}
     >
       {/* Floating petals / doodles */}
       {petals.map((p, i) => (
@@ -106,7 +106,7 @@ export function FinalCTA() {
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
             A little{' '}
-            <em className="italic text-[#f97316]">handmade happiness,</em>
+            <em className="italic text-rose-dark">handmade happiness,</em>
             <br />
             made just for you.
           </h2>
@@ -131,25 +131,23 @@ export function FinalCTA() {
         >
           <a
             href="#creations"
-            className="flex items-center justify-center gap-2 bg-[#4a2c0a] text-[#fdf8f0] font-sans font-medium px-8 py-4 rounded-full hover:bg-[#f97316] transition-all duration-300 hover:scale-105 text-base"
+            className="flex items-center justify-center gap-2 bg-[#4a2c0a] text-[#fdf8f0] font-sans font-medium px-8 py-4 rounded-full hover:bg-[#7c4a1e] shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-base"
           >
             <DaisyDoodle size={18} petalColor="#fdf8f0" centerColor="#f4c430" />
             Explore Creations
           </a>
           <a
-            href={BRAND.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 bg-white text-[#4a2c0a] font-sans font-medium px-8 py-4 rounded-full border-2 border-[#4a2c0a]/20 hover:border-[#f97316] hover:bg-[#fde68a]/30 transition-all duration-300 text-base"
+            href="#custom"
+            className="flex items-center justify-center gap-2 bg-petal text-chocolate font-sans font-medium px-8 py-4 rounded-full border-2 border-rose/30 hover:border-rose hover:bg-white transition-all duration-300 text-base"
           >
             <MessageCircle size={18} />
-            Order / Message Me
+            Create Something Custom
           </a>
         </motion.div>
 
         {/* Emotional sign-off */}
         <motion.p
-          className="font-handwritten text-xl text-[#f97316] mt-12"
+          className="font-handwritten text-xl text-rose-dark mt-12"
           style={{ fontFamily: "'Dancing Script', cursive" }}
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
