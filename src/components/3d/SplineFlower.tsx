@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef } from 'react';
+﻿import { lazy, Suspense, useCallback, useEffect, useRef } from 'react';
 import type { Application } from '@splinetool/runtime';
 
 const Spline = lazy(() => import('@splinetool/react-spline'));
@@ -33,6 +33,13 @@ export function SplineFlower({ className = '', mode }: SplineFlowerProps) {
         } else if (mode === 'bee-overlay') {
           // Overlay mode: Hide the flower, keep the bee
           if (flower) flower.visible = false;
+
+          // Smaller bee for better content readability
+          if (bee) {
+            bee.scale.x *= 0.6;
+            bee.scale.y *= 0.6;
+            bee.scale.z *= 0.6;
+          }
         }
       } catch (e) {
         console.error('[SplineFlower] Error manipulating objects:', e);
@@ -51,6 +58,7 @@ export function SplineFlower({ className = '', mode }: SplineFlowerProps) {
     let latestEvent: MouseEvent | null = null;
 
     const handleMouseMove = (e: MouseEvent) => {
+      if (!e.isTrusted) return;
       latestEvent = e;
       if (rafId === null) {
         rafId = requestAnimationFrame(() => {
@@ -117,3 +125,4 @@ export function SplineFlower({ className = '', mode }: SplineFlowerProps) {
     </div>
   );
 }
+

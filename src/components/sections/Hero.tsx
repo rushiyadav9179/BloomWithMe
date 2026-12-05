@@ -1,15 +1,15 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 import { StarDoodle, HeartDoodle, TinyFlower, DaisyDoodle, ThreadLine, HandDrawnArrow } from '../doodles/Doodles';
 
 // Floating doodle elements
 const floatingElements = [
   { component: 'star', x: '8%', y: '18%', size: 18, color: '#f4c430', delay: 0, duration: 5 },
-  { component: 'heart', x: '88%', y: '22%', size: 20, color: '#f9a8c9', delay: 0.5, duration: 6 },
-  { component: 'flower', x: '5%', y: '55%', size: 32, delay: 0.8, duration: 7, petalColor: '#f9a8c9', centerColor: '#7c4a1e' },
+  { component: 'heart', x: '88%', y: '22%', size: 20, color: '#F9B8CE', delay: 0.5, duration: 6 },
+  { component: 'flower', x: '5%', y: '55%', size: 32, delay: 0.8, duration: 7, petalColor: '#F9B8CE', centerColor: '#7c4a1e' },
   { component: 'star', x: '92%', y: '60%', size: 14, color: '#f97316', delay: 1.2, duration: 4.5 },
   { component: 'daisy', x: '15%', y: '78%', size: 26, delay: 0.3, duration: 6.5, petalColor: '#fff', centerColor: '#f4c430' },
   { component: 'heart', x: '80%', y: '75%', size: 16, color: '#f4c430', delay: 0.9, duration: 5.5 },
-  { component: 'star', x: '75%', y: '10%', size: 22, color: '#f9a8c9', delay: 1.5, duration: 7 },
+  { component: 'star', x: '75%', y: '10%', size: 22, color: '#F9B8CE', delay: 1.5, duration: 7 },
   { component: 'flower', x: '92%', y: '38%', size: 22, delay: 0.6, duration: 5, petalColor: '#f4c430', centerColor: '#4a2c0a' },
 ];
 
@@ -46,16 +46,16 @@ export function Hero() {
     <section
       id="hero"
       data-section="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#fdf8f0]"
+      className="relative min-h-svh flex items-center justify-center overflow-hidden bloom-background"
     >
       {/* Soft organic blob backgrounds */}
       <div
-        className="absolute top-[-10%] left-[-5%] w-[50vw] h-[50vw] rounded-full opacity-30 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #fde68a 0%, transparent 70%)' }}
+        className="absolute top-[-10%] left-[-5%] w-[50vw] h-[50vw] rounded-full opacity-50 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #FFE58F 0%, transparent 70%)' }}
       />
       <div
-        className="absolute bottom-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full opacity-20 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #f9a8c9 0%, transparent 70%)' }}
+        className="absolute bottom-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full opacity-45 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #F9B8CE 0%, transparent 70%)' }}
       />
       <div
         className="absolute top-[30%] right-[10%] w-[25vw] h-[25vw] rounded-full opacity-15 pointer-events-none"
@@ -68,15 +68,15 @@ export function Hero() {
       ))}
 
       {/* Main content grid */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full pt-24 pb-16">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-6 items-center min-h-[80vh]">
+      <div className="relative z-10 bloom-container px-2 sm:px-6 pt-28 lg:pt-32 pb-20">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center lg:min-h-[65vh]">
 
           {/* Left — Text */}
-          <div className="flex flex-col gap-6 lg:gap-8 order-2 lg:order-1">
+          <div className="flex flex-col min-w-0 gap-5 lg:gap-7 order-2 lg:order-1 text-center lg:text-left">
 
             {/* Handwritten label */}
             <motion.div
-              className="flex items-center gap-3"
+              className="flex items-center justify-center lg:justify-start gap-3"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -92,21 +92,21 @@ export function Hero() {
 
             {/* Main headline */}
             <motion.h1
-              className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-[1.05] text-[#4a2c0a]"
+              className="text-[clamp(2.5rem,4.6vw,4.75rem)] leading-[1.12] tracking-tight text-chocolate text-balance"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
             >
               Bloom{' '}
-              <em className="text-[#f97316] not-italic italic">the way</em>
+              <em className="text-rose-dark italic">the way</em>
               <br />
               you're meant to.
             </motion.h1>
 
             {/* Sub-text */}
             <motion.p
-              className="font-sans text-base lg:text-lg text-[#7c4a1e] max-w-md leading-relaxed"
+              className="font-sans text-base lg:text-lg text-chocolate-light max-w-lg mx-auto lg:mx-0 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.55 }}
@@ -122,14 +122,14 @@ export function Hero() {
 
             {/* CTAs */}
             <motion.div
-              className="flex flex-wrap gap-4"
+              className="flex flex-wrap justify-center lg:justify-start gap-3"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7 }}
             >
               <a
                 href="#creations"
-                className="group relative bg-[#4a2c0a] text-[#fdf8f0] font-sans font-medium px-8 py-4 rounded-full text-base hover:bg-[#f97316] transition-all duration-300 hover:scale-105 hover:shadow-lg overflow-hidden"
+                className="bloom-button group relative bg-butter border border-sunflower/40 shadow-md overflow-hidden"
               >
                 <span className="relative z-10 flex items-center gap-2">
                   Explore Creations
@@ -138,7 +138,7 @@ export function Hero() {
               </a>
               <a
                 href="#maker"
-                className="font-sans font-medium px-8 py-4 rounded-full text-base text-[#4a2c0a] border-2 border-[#4a2c0a]/30 hover:border-[#f4c430] hover:bg-[#f4c430]/10 transition-all duration-300"
+                className="bloom-button bloom-button-pink border border-rose/30"
               >
                 Meet the Maker
               </a>
@@ -146,7 +146,7 @@ export function Hero() {
 
             {/* Stats row */}
             <motion.div
-              className="flex gap-8 pt-2"
+              className="flex justify-center lg:justify-start flex-wrap gap-6 lg:gap-8 pt-3"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.9 }}
@@ -185,19 +185,19 @@ export function Hero() {
             */}
             <div
               data-3d-mount="hero-flower"
-              className="relative w-[320px] h-[320px] sm:w-[420px] sm:h-[420px] md:w-[500px] md:h-[500px] lg:w-[580px] lg:h-[580px]"
+              className="relative w-full max-w-[520px] aspect-square"
             >
               {/* Decorative circle bg (visible behind 3D) */}
-              <div className="absolute inset-0 rounded-full bg-[#fde68a]/20 border-2 border-[#f4c430]/25 pointer-events-none" />
-              <div className="absolute inset-6 rounded-full bg-[#fdf8f0]/40 border border-[#f4c430]/15 pointer-events-none" />
+              <div className="absolute inset-0 rounded-full bg-[#FFE58F]/20 border-2 border-[#f4c430]/25 pointer-events-none" />
+              <div className="absolute inset-6 rounded-full bg-[#FFF9EF]/40 border border-[#f4c430]/15 pointer-events-none" />
 
               {/* Hero handmade bouquet */}
               <motion.img
                 src={`${import.meta.env.BASE_URL}images/hero-bouquet.png`}
                 alt="Handmade crochet sunflower bouquet"
-                className="absolute inset-0 z-10 w-full h-full object-contain p-8"
+                className="absolute inset-0 z-10 w-full h-full object-contain p-5"
                 initial={{ opacity: 0, scale: 0.85, y: 20 }}
-                animate={{ opacity: 1, scale: 1.4, y: 9 }}
+                animate={{ opacity: 1, scale: 1.08, y: 0 }}
                 transition={{
                   duration: 1.2,
                   delay: 0.3,
@@ -226,7 +226,7 @@ export function Hero() {
                 transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
               >
                 <span
-                  className="text-sm text-[#f97316] bg-[#fde68a]/80 px-3 py-1 rounded-full border border-[#f97316]/20 shadow-sm"
+                  className="text-sm text-[#f97316] bg-[#FFE58F]/80 px-3 py-1 rounded-full border border-[#f97316]/20 shadow-sm"
                   style={{ fontFamily: "'Dancing Script', cursive" }}
                 >
                   made with yarn & love ✨
@@ -246,7 +246,7 @@ export function Hero() {
                 animate={{ scale: [1, 1.3, 1] }}
                 transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <HeartDoodle size={18} color="#f9a8c9" />
+                <HeartDoodle size={18} color="#F9B8CE" />
               </motion.div>
             </div>
 
@@ -269,7 +269,7 @@ export function Hero() {
 
         {/* Scroll indicator */}
         <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          className="absolute bottom-2 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5 }}
@@ -291,3 +291,4 @@ export function Hero() {
     </section>
   );
 }
+

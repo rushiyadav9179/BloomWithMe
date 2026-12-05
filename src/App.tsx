@@ -1,3 +1,4 @@
+﻿import { useEffect, useState } from 'react';
 import './index.css';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -19,6 +20,22 @@ import { SplineFlower } from './components/3d/SplineFlower';
  *   - Framer Motion scroll-linked animations
  */
 function App() {
+  // Load the 3D bee only on suitable devices
+  const [showBee, setShowBee] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+    );
+
+    const update = () => setShowBee(media.matches);
+
+    update();
+    media.addEventListener('change', update);
+
+    return () => media.removeEventListener('change', update);
+  }, []);
+
   return (
     <div className="relative">
       
@@ -28,7 +45,7 @@ function App() {
           movements and makes the 3D bee follow you all the way down the page!
       */}
       <div className="fixed inset-0 z-50 pointer-events-none overflow-hidden">
-        <SplineFlower mode="bee-overlay" />
+        {showBee && <SplineFlower mode="bee-overlay" />}
       </div>
 
       {/* Navigation */}
@@ -68,3 +85,4 @@ function App() {
 }
 
 export default App;
+

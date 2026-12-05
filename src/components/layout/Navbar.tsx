@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, UserRound } from 'lucide-react';
 import { InstagramIcon } from '../icons/Icons';
 import { BRAND, NAV_LINKS } from '../../lib/constants';
 import { TinyFlower } from '../doodles/Doodles';
@@ -49,7 +49,7 @@ export function Navbar() {
           -translate-x-1/2
           z-50
           w-[calc(100%-1.5rem)]
-          max-w-6xl
+          max-w-[1100px]
           rounded-full
           transition-[background-color,box-shadow,border-color,backdrop-filter]
           duration-300
@@ -288,7 +288,18 @@ export function Navbar() {
             </motion.a>
 
 
-            {/* Mobile menu button */}
+            {/* Login button */}
+            <button
+              type="button"
+              disabled
+              title="Login coming soon"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-[#fce4ef] border border-[#f9a8c9] text-[#4a2c0a] font-sans text-xs font-semibold whitespace-nowrap"
+            >
+              <UserRound size={14} />
+              <span>Login</span>
+            </button>
+
+{/* Mobile menu button */}
 
             <button
               className="
