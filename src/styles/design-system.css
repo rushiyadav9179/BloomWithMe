@@ -1,0 +1,144 @@
+﻿/* Bloom With Me 2.0 - Premium Design System */
+
+@theme {
+  --color-butter: #FFE58F;
+  --color-petal: #F9B8CE;
+  --color-ivory: #FFF9EF;
+  --color-rose: #E98CA8;
+  --color-bloom-green: #A8BE99;
+  --color-rose-dark: #A33D60;
+}
+
+:root {
+  --bloom-gradient: linear-gradient(
+    135deg, #FFF9EF 0%, #FFF1F5 50%, #FFF5D6 100%
+  );
+
+  --pink-gradient: linear-gradient(
+    135deg, #FFF1F5, #FCE4EF
+  );
+
+  --yellow-gradient: linear-gradient(
+    135deg, #FFF9EF, #FFE58F
+  );
+
+  --shadow-soft: 0 8px 30px rgba(74, 44, 10, 0.06);
+  --shadow-pink: 0 12px 35px rgba(233, 140, 168, 0.18);
+  --shadow-hover: 0 18px 45px rgba(233, 140, 168, 0.25);
+
+  --radius-card: 24px;
+  --radius-button: 999px;
+}
+
+/* Premium section backgrounds */
+.bloom-background {
+  background: var(--bloom-gradient);
+}
+
+.bloom-pink-background {
+  background: var(--pink-gradient);
+}
+
+.bloom-yellow-background {
+  background: var(--yellow-gradient);
+}
+
+/* Reusable responsive container */
+.bloom-container {
+  width: min(100% - 2rem, 1280px);
+  margin-inline: auto;
+}
+
+/* Consistent section spacing */
+.bloom-section {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* Premium product and content cards */
+.bloom-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(233, 140, 168, 0.22);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+/* Primary action button */
+.bloom-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius-button);
+  background: var(--color-butter);
+  color: #4A2C0A;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+/* Secondary pink action button */
+.bloom-button-pink {
+  background: var(--color-petal);
+  color: #4A2C0A;
+}
+
+/* Hover interactions for mouse-enabled devices */
+@media (hover: hover) and (pointer: fine) {
+  .bloom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .bloom-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-pink);
+  }
+}
+
+/* Premium section headings */
+.bloom-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* Handwritten section labels */
+.bloom-eyebrow {
+  font-family: var(--font-handwritten);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  color: var(--color-rose-dark);
+}
+
+/* Soft pink text selection */
+::selection {
+  background: #F9B8CE;
+  color: #4A2C0A;
+}
+
+/* Accessible keyboard navigation */
+:focus-visible {
+  outline: 3px solid #A33D60;
+  outline-offset: 4px;
+}
+
+/* Prevent fixed navbar from hiding section headings */
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bloom-card:hover,
+  .bloom-button:hover {
+    transform: none;
+  }
+}

@@ -1,19 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600;700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600;700&display=swap');
 
 @import "tailwindcss";
+@import "./styles/design-system.css";
 
 @theme {
-  --color-cream: #fdf8f0;
-  --color-cream-dark: #f5ede0;
+  --color-cream: #FFF9EF;
+  --color-cream-dark: #F8EFE5;
   --color-sunflower: #f4c430;
-  --color-sunflower-light: #fde68a;
+  --color-sunflower-light: #FFE58F;
   --color-marigold: #f97316;
   --color-chocolate: #4a2c0a;
   --color-chocolate-light: #7c4a1e;
   --color-sage: #7a9e7e;
-  --color-sage-light: #a8c5ab;
-  --color-blush: #f9a8c9;
-  --color-blush-light: #fce4ef;
+  --color-sage-light: #A8BE99;
+  --color-blush: #F9B8CE;
+  --color-blush-light: #FFF0F5;
   --color-cobalt: #1e40af;
   --color-paper: #fefce8;
 
@@ -141,3 +142,5 @@ body::before {
 .thread-path.animated {
   animation: draw 2s ease-in-out forwards;
 }
+
+
