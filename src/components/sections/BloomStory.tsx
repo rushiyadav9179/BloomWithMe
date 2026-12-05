@@ -41,7 +41,7 @@ const steps = [
     label: 'Creation',
     description:
       'Wrapped, loved, and sent out into the world — to be yours.',
-    color: '#f9a8c9',
+    color: '#F9B8CE',
   },
 ];
 
@@ -60,9 +60,9 @@ export function BloomStory() {
       ref={ref}
       className="
         relative
-        py-16 lg:py-20
+        bloom-section
         overflow-hidden
-        bg-[#fdf8f0]
+        bloom-background
       "
     >
 
@@ -78,7 +78,7 @@ export function BloomStory() {
         "
         style={{
           background:
-            'radial-gradient(ellipse at 65% 45%, #fde68a30 0%, transparent 65%)',
+            'radial-gradient(ellipse at 65% 45%, #F9B8CE40 0%, transparent 65%)',
         }}
       />
 
@@ -104,13 +104,14 @@ export function BloomStory() {
           lg:w-[820px]
           lg:h-[920px]
 
-          bg-[url('/images/bloom-tree.png')]
+          
           bg-contain
           bg-no-repeat
           bg-right-top
 
-          opacity-[0.92]
+          opacity-[0.65]
         "
+          style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/bloom-tree.png)` }}
         initial={{
           opacity: 0,
           x: 60,
@@ -119,7 +120,7 @@ export function BloomStory() {
         animate={
           isInView
             ? {
-                opacity: 0.92,
+                opacity: 0.65,
                 x: 0,
                 scale: 1,
               }
@@ -156,7 +157,7 @@ export function BloomStory() {
           MAIN CONTENT
       ===================================================== */}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+      <div className="relative z-10 bloom-container px-2 sm:px-6">
 
 
         {/* =====================================================
@@ -166,8 +167,8 @@ export function BloomStory() {
         <motion.div
           className="
             text-center
-            mb-16
-            lg:mb-24
+            mb-12
+            lg:mb-12
           "
           initial={{
             opacity: 0,
@@ -192,7 +193,7 @@ export function BloomStory() {
               inline-block
               font-handwritten
               text-lg
-              text-[#f97316]
+              text-rose-dark
               mb-3
             "
             style={{
@@ -217,7 +218,7 @@ export function BloomStory() {
           >
             Made slowly.{' '}
 
-            <em className="italic text-[#f97316]">
+            <em className="italic text-rose-dark">
               One stitch
             </em>
 
@@ -266,7 +267,7 @@ export function BloomStory() {
           <div
             className="
               hidden
-              lg:block
+              xl:block
               absolute
               top-[42px]
               left-[7%]
@@ -316,7 +317,7 @@ export function BloomStory() {
               grid
               grid-cols-1
               sm:grid-cols-2
-              lg:grid-cols-5
+              xl:grid-cols-5
               gap-6
               lg:gap-4
             "
@@ -368,17 +369,17 @@ export function BloomStory() {
                   className="
                     relative
                     w-full
-                    min-h-[250px]
+                    min-h-[270px] h-full
                     px-5
                     py-7
 
-                    rounded-[28px]
+                    rounded-[24px]
 
-                    bg-[#fffdf7]/85
+                    bg-white/90
                     backdrop-blur-sm
 
                     border
-                    border-white
+                    border-rose/20
 
                     shadow-[0_12px_35px_rgba(74,44,10,0.08)]
 
@@ -442,7 +443,7 @@ export function BloomStory() {
                       bg-white
 
                       border-2
-                      border-white
+                      border-rose/20
 
                       shadow-[0_8px_25px_rgba(74,44,10,0.08)]
                     "
@@ -545,7 +546,7 @@ export function BloomStory() {
                 {i < steps.length - 1 && (
                   <div
                     className="
-                      lg:hidden
+                      sm:hidden
                       flex
                       justify-center
                       py-2
@@ -601,7 +602,7 @@ export function BloomStory() {
               className="
                 font-handwritten
                 text-lg
-                text-[#f97316]
+                text-rose-dark
               "
               style={{
                 fontFamily: "'Dancing Script', cursive",
@@ -623,7 +624,7 @@ export function BloomStory() {
               }}
             >
               Loved by the people
-              <em className="italic text-[#f97316]">
+              <em className="italic text-rose-dark">
                 {' '}who bloom with us.
               </em>
             </h3>
@@ -638,8 +639,8 @@ export function BloomStory() {
               grid
               grid-cols-1
               md:grid-cols-3
-              gap-10
-              max-w-10xl
+              gap-6
+              max-w-6xl
               mx-auto
             "
           >
@@ -653,13 +654,13 @@ export function BloomStory() {
               }}
               className="
                 relative
-                rounded-[22px]
+                rounded-[24px]
                 backdrop-blur-sm
                 border
-                px-7
+                px-6
                 py-6
-              bg-[#fff1f6]/90
-              border-[#f9a8c9]/45
+              bg-[#FFF0F5]/95
+              border-[#F9B8CE]/45
                 shadow-[0_10px_30px_rgba(249,168,201,0.18)]
               "
             >
@@ -718,13 +719,13 @@ export function BloomStory() {
               }}
               className="
                 relative
-                rounded-[22px]
+                rounded-[24px]
                 backdrop-blur-sm
                 border
                 px-6
-                py-5
-                bg-[#fff1f6]/90
-                border-[#f9a8c9]/45
+                py-6
+                bg-[#FFF0F5]/95
+                border-[#F9B8CE]/45
                 shadow-[0_10px_30px_rgba(249,168,201,0.18)]
               "
             >
@@ -783,13 +784,13 @@ export function BloomStory() {
               }}
               className="
                 relative
-                rounded-[22px]
+                rounded-[24px]
                 backdrop-blur-sm
                 border
                 px-6
-                py-5
-                bg-[#ffeaf2]/90
-                border-[#f9a8c9]/50
+                py-6
+                bg-[#FFF5D6]/95
+                border-[#F9B8CE]/50
                 shadow-[0_10px_30px_rgba(249,168,201,0.20)]
               "
             >
@@ -872,7 +873,7 @@ export function BloomStory() {
 
           <ThreadLine
             width={80}
-            color="#f9a8c9"
+            color="#F9B8CE"
             className="
               inline-block
               mb-4
@@ -885,7 +886,7 @@ export function BloomStory() {
               font-handwritten
               text-2xl
               md:text-3xl
-              text-[#f97316]
+              text-rose-dark
             "
             style={{
               fontFamily:
@@ -897,7 +898,7 @@ export function BloomStory() {
 
           <ThreadLine
             width={80}
-            color="#f9a8c9"
+            color="#F9B8CE"
             className="
               inline-block
               mt-4
