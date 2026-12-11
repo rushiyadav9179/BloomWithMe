@@ -6,6 +6,7 @@ import { rateLimit } from 'express-rate-limit';
 
 import { env } from './config/env.js';
 import healthRoutes from './routes/health.routes.js';
+import authRoutes from './routes/auth.routes.js';
 import {
   notFound,
   errorHandler,
@@ -55,6 +56,7 @@ app.get('/', (_req, res) => {
 });
 
 app.use('/api/health', healthRoutes);
+app.use('/api/auth', authRoutes);
 
 // Error handling
 app.use(notFound);
