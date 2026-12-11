@@ -4,10 +4,18 @@ import { Menu, X, UserRound } from 'lucide-react';
 import { InstagramIcon } from '../icons/Icons';
 import { BRAND, NAV_LINKS } from '../../lib/constants';
 import { TinyFlower } from '../doodles/Doodles';
+import { LoginModal } from '../auth/LoginModal';
+import { ProfileModal } from '../auth/ProfileModal';
+import { CustomerAvatar } from '../auth/CustomerAvatar';
+import { useAuth } from '../../hooks/useAuth';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+
+  const { user, isLoading } = useAuth();
 
   useEffect(() => {
     let ticking = false;
@@ -291,12 +299,32 @@ export function Navbar() {
             {/* Login button */}
             <button
               type="button"
-              disabled
-              title="Login coming soon"
+              disabled={isLoading}
+              aria-label={user ? "Open customer profile" : "Login"}
+              onClick={() => {
+                if (user) {
+                  setProfileOpen(true);
+                } else {
+                  setLoginOpen(true);
+                }
+              }}
               className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-[#fce4ef] border border-[#f9a8c9] text-[#4a2c0a] font-sans text-xs font-semibold whitespace-nowrap"
             >
-              <UserRound size={14} />
-              <span>Login</span>
+              {user ? (
+                <CustomerAvatar
+                  user={user}
+                  className="h-5 w-5 text-[10px]"
+                />
+              ) : (
+                <UserRound size={14} />
+              )}
+              <span className="max-w-[70px] truncate">
+                {isLoading
+                  ? 'Wait...'
+                  : user
+                    ? user.fullName?.trim().split(/\s+/)[0] || 'Profile'
+                    : 'Login'}
+              </span>
             </button>
 
 {/* Mobile menu button */}
@@ -528,6 +556,14 @@ export function Navbar() {
           </>
         )}
       </AnimatePresence>
+
+      {loginOpen && !user && (
+        <LoginModal onClose={() => setLoginOpen(false)} />
+      )}
+
+      {profileOpen && user && (
+        <ProfileModal onClose={() => setProfileOpen(false)} />
+      )}
     </>
   );
 }
