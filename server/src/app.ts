@@ -16,6 +16,8 @@ const app = express();
 
 app.disable('x-powered-by');
 
+app.set('trust proxy', env.TRUST_PROXY_HOPS || false);
+
 // Security headers
 app.use(helmet());
 

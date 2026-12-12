@@ -25,7 +25,7 @@ export function errorHandler(
     return;
   }
 
-  console.error('[API Error]', error);
+
 
   const status =
     typeof error === 'object' &&
@@ -36,6 +36,11 @@ export function errorHandler(
     error.status < 500
       ? error.status
       : 500;
+
+  console.error('[API Error]', {
+    status,
+    method: _req.method,
+  });
 
   res.status(status).json({
     success: false,

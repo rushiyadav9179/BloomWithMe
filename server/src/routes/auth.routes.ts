@@ -16,6 +16,7 @@ import {
 } from '../controllers/auth.controller.js';
 import {
   oauthLimiter,
+  refreshLimiter,
   otpSendLimiter,
   otpVerifyLimiter,
   requireTrustedOrigin,
@@ -55,6 +56,7 @@ router.get('/me', getCurrentUser);
 router.post(
   '/refresh',
   requireTrustedOrigin,
+  refreshLimiter,
   refreshSession,
 );
 

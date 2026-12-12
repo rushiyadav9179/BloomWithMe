@@ -39,6 +39,17 @@ export const oauthLimiter = rateLimit({
   },
 });
 
+export const refreshLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many session refresh attempts.',
+  },
+});
+
 export function requireTrustedOrigin(
   req: Request,
   res: Response,
