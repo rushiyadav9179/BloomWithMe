@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import './index.css';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -10,6 +10,7 @@ import { Maker } from './components/sections/Maker';
 import { CustomCreations } from './components/sections/CustomCreations';
 import { InstagramGallery } from './components/sections/InstagramGallery';
 import { FinalCTA } from './components/sections/FinalCTA';
+import { DeveloperShowcase } from './components/sections/DeveloperShowcase';
 import { SplineFlower } from './components/3d/SplineFlower';
 
 /**
@@ -76,6 +77,9 @@ function App() {
 
         {/* Section 08 — Final CTA */}
         <FinalCTA />
+
+        {/* Section 09 - Developer Showcase */}
+        <DeveloperShowcase />
       </main>
 
       {/* Footer */}
