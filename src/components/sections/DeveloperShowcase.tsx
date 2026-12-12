@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import {
-  Code2,
   BrainCircuit,
   Bot,
   Search,
@@ -189,8 +188,14 @@ export function DeveloperShowcase() {
 
             {/* Developer identity */}
             <div className="flex flex-col items-center text-center">
-              <div className="relative flex h-16 w-16 lg:h-24 lg:w-24 items-center justify-center rounded-[32px] border-4 border-white bg-gradient-to-br from-[#FFE58F] to-[#F9B8CE] shadow-lg">
-                <Code2 size={42} strokeWidth={1.5} className="text-[#4A2C0A]" />
+              <div className="relative flex h-24 w-24 lg:h-36 lg:w-36 items-center justify-center rounded-[32px] border-4 border-white bg-gradient-to-br from-[#FFE58F] to-[#F9B8CE] shadow-lg">
+                <img
+  src={`${import.meta.env.BASE_URL}images/developer.webp`}
+  alt="Rushikesh Yadav"
+  loading="lazy"
+  decoding="async"
+  className="h-full w-full rounded-[28px] object-cover object-[50%_25%]"
+/>
 
                 <span className="absolute -bottom-2 -right-2 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#F9B8CE]">
                   <Heart size={17} className="text-[#A14F6D]" />
