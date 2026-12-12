@@ -32,6 +32,24 @@ export function LoginModal({ onClose }: LoginModalProps) {
     };
   }, []);
 
+  async function handleGoogleLogin() {
+    if (busy || isLoading) return;
+
+    setBusy(true);
+    setError('');
+
+    try {
+      await signInWithGoogle();
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Google login failed. Please try again.',
+      );
+      setBusy(false);
+    }
+  }
+
   async function handleEmailSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -134,7 +152,7 @@ export function LoginModal({ onClose }: LoginModalProps) {
           <button
             type="button"
             disabled={busy || isLoading}
-            onClick={signInWithGoogle}
+            onClick={handleGoogleLogin}
             className="flex w-full items-center justify-center gap-3 rounded-full border border-[#E8D8CB] bg-white px-5 py-3.5 text-sm font-semibold shadow-sm transition-all hover:border-[#F9B8CE] hover:shadow-md disabled:opacity-50"
           >
             <svg viewBox="0 0 48 48" className="h-5 w-5" aria-hidden="true">

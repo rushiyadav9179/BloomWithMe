@@ -9,7 +9,7 @@ export interface AuthContextValue {
   reloadUser: () => Promise<void>;
   requestOtp: (email: string) => Promise<void>;
   confirmOtp: (email: string, token: string) => Promise<void>;
-  signInWithGoogle: () => void;
+  signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
 }
 

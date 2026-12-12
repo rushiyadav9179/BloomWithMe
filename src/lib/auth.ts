@@ -87,12 +87,16 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
   }
 }
 
-export function loginWithGoogle() {
-  const base = (
-    import.meta.env.VITE_API_BASE_URL || '/api'
-  ).replace(/\/+$/, '');
+export async function loginWithGoogle() {
+  const response = await apiRequest<{
+    success: boolean;
+    url: string;
+  }>('/auth/google', {
+    method: 'POST',
+    body: '{}',
+  });
 
-  window.location.assign(`${base}/auth/google`);
+  window.location.assign(response.url);
 }
 
 export async function logout() {

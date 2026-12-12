@@ -15,6 +15,7 @@ import {
   verifyOtp,
 } from '../controllers/auth.controller.js';
 import {
+  oauthLimiter,
   otpSendLimiter,
   otpVerifyLimiter,
   requireTrustedOrigin,
@@ -41,7 +42,12 @@ router.post(
   verifyOtp,
 );
 
-router.get('/google', googleLogin);
+router.post(
+  '/google',
+  requireTrustedOrigin,
+  oauthLimiter,
+  googleLogin,
+);
 router.get('/callback', googleCallback);
 
 router.get('/me', getCurrentUser);

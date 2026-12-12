@@ -26,6 +26,18 @@ export async function getCurrentUser(
   const supabase = createAuthClient();
   const { data, error } = await supabase.auth.getUser(token);
 
+  if (error && (
+    error.status === 429 ||
+    (error.status ?? 0) >= 500 ||
+    !error.status
+  )) {
+    res.status(503).json({
+      success: false,
+      message: 'Session verification temporarily unavailable.',
+    });
+    return;
+  }
+
   if (error || !data.user) {
     res.status(401).json({
       success: false,

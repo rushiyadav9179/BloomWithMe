@@ -21,7 +21,7 @@ app.use(helmet());
 
 // Allow requests from the configured frontend
 app.use(cors({
-  origin: env.CLIENT_URL,
+  origin: new URL(env.CLIENT_URL).origin,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token'],

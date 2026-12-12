@@ -10,6 +10,9 @@ const envSchema = z.object({
     .default(4000),
   HOST: z.string().default('127.0.0.1'),
   CLIENT_URL: z.url().default('http://localhost:5173'),
+  CLIENT_PATH: z.string()
+    .regex(/^\/(?!\/)[a-zA-Z0-9/_-]*$/)
+    .default('/BloomWithMe/'),
 });
 
 const result = envSchema.safeParse(process.env);

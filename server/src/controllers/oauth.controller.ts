@@ -7,7 +7,7 @@ import {
 import { setAuthCookies } from '../utils/auth-cookies.js';
 
 const frontendUrl = new URL(
-  '/BloomWithMe/',
+  env.CLIENT_PATH,
   env.CLIENT_URL,
 );
 
@@ -47,11 +47,17 @@ export async function googleLogin(
 
   if (error || !data.url) {
     clearOAuthCookie(res);
-    redirectWithStatus(res, 'failed');
+    res.status(503).json({
+      success: false,
+      message: 'Google login temporarily unavailable.',
+    });
     return;
   }
 
-  res.redirect(303, data.url);
+  res.json({
+    success: true,
+    url: data.url,
+  });
 }
 
 export async function googleCallback(
