@@ -1,3 +1,4 @@
+import { useVisibleAnimation } from '../../hooks/useVisibleAnimation';
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { TinyFlower, StarDoodle, HeartDoodle, DaisyDoodle, ThreadLine, DotPattern } from '../doodles/Doodles';
@@ -36,15 +37,16 @@ const annotations = [
 ];
 
 export function Maker() {
+  const { animationRef, animationsEnabled } = useVisibleAnimation();
   const [photoUnavailable, setPhotoUnavailable] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
     <section
       id="maker"
       data-section="maker"
-      ref={ref}
+      ref={(node) => { ref.current = node; animationRef.current = node; }}
       className="relative py-24 lg:py-32 overflow-hidden bg-gradient-to-br from-[#FFF9EF] via-[#FFF0F5] to-[#FFF9EF]"
     >
       {/* Soft blob */}
@@ -75,6 +77,7 @@ export function Maker() {
                     alt="The creator behind Bloom With Me"
                     className="w-full h-full object-cover"
                     loading="lazy"
+                decoding="async"
                     onError={() => setPhotoUnavailable(true)}
                   />
                 )}
@@ -86,8 +89,8 @@ export function Maker() {
                   key={i}
                   className="absolute whitespace-nowrap hidden sm:block"
                   style={{ left: ann.x, top: ann.y }}
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{ duration: 3 + i, repeat: Infinity, delay: i * 0.7, ease: 'easeInOut' }}
+                  animate={animationsEnabled ? { y: [0, -6, 0] } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+                  transition={{ duration: 3 + i, repeat: animationsEnabled ? Infinity : 0, delay: i * 0.7, ease: 'easeInOut' }}
                 >
                   <span
                     className="text-xs font-handwritten px-2.5 py-1 rounded-full bg-white/80 border shadow-sm"
@@ -107,15 +110,15 @@ export function Maker() {
               {/* Corner decorations */}
               <motion.div
                 className="absolute -top-4 -right-4"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
+                animate={animationsEnabled ? { rotate: 360 } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+                transition={{ duration: 15, repeat: animationsEnabled ? Infinity : 0, ease: 'linear' }}
               >
                 <DaisyDoodle size={32} petalColor="#fff" centerColor="#f4c430" />
               </motion.div>
               <motion.div
                 className="absolute -bottom-3 -left-3"
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 2.5, repeat: Infinity }}
+                animate={animationsEnabled ? { scale: [1, 1.2, 1] } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+                transition={{ duration: 2.5, repeat: animationsEnabled ? Infinity : 0 }}
               >
                 <HeartDoodle size={24} color="#f9a8c9" />
               </motion.div>

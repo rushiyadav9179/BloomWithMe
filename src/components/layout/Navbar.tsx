@@ -1,13 +1,18 @@
-import { useState, useEffect } from 'react';
+import { LoadErrorBoundary } from '../common/LoadErrorBoundary';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, UserRound } from 'lucide-react';
 import { InstagramIcon } from '../icons/Icons';
 import { BRAND, NAV_LINKS } from '../../lib/constants';
 import { TinyFlower } from '../doodles/Doodles';
-import { LoginModal } from '../auth/LoginModal';
-import { ProfileModal } from '../auth/ProfileModal';
+
+
 import { CustomerAvatar } from '../auth/CustomerAvatar';
 import { useAuth } from '../../hooks/useAuth';
+
+const LoginModal = lazy(() => import('../auth/LoginModal').then(module => ({ default: module.LoginModal })));
+const ProfileModal = lazy(() => import('../auth/ProfileModal').then(module => ({ default: module.ProfileModal })));
+
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -18,28 +23,31 @@ export function Navbar() {
   const { user, isLoading } = useAuth();
 
   useEffect(() => {
-    let ticking = false;
+    let frameId: number | null = null;
+
+    const updateScrolled = () => {
+      setScrolled(window.scrollY > 40);
+    };
 
     const onScroll = () => {
-      if (ticking) return;
+      if (frameId !== null) return;
 
-      ticking = true;
-
-      requestAnimationFrame(() => {
-        const shouldBeScrolled = window.scrollY > 40;
-
-        setScrolled((previous) =>
-          previous !== shouldBeScrolled ? shouldBeScrolled : previous
-        );
-
-        ticking = false;
+      frameId = requestAnimationFrame(() => {
+        frameId = null;
+        updateScrolled();
       });
     };
+
+    updateScrolled();
 
     window.addEventListener('scroll', onScroll, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', onScroll);
+
+      if (frameId !== null) {
+        cancelAnimationFrame(frameId);
+      }
     };
   }, []);
 
@@ -558,11 +566,15 @@ export function Navbar() {
       </AnimatePresence>
 
       {loginOpen && !user && (
-        <LoginModal onClose={() => setLoginOpen(false)} />
+        <LoadErrorBoundary><Suspense fallback={<div role="status" className="fixed bottom-6 right-6 z-[100] rounded-full bg-[#fff9ef] border border-[#f9b8ce] px-5 py-3 text-sm text-[#4a2c0a] shadow-lg">Loading...</div>}>
+<LoginModal onClose={() => setLoginOpen(false)} />
+</Suspense></LoadErrorBoundary>
       )}
 
       {profileOpen && user && (
-        <ProfileModal onClose={() => setProfileOpen(false)} />
+        <LoadErrorBoundary><Suspense fallback={<div role="status" className="fixed bottom-6 right-6 z-[100] rounded-full bg-[#fff9ef] border border-[#f9b8ce] px-5 py-3 text-sm text-[#4a2c0a] shadow-lg">Loading...</div>}>
+<ProfileModal onClose={() => setProfileOpen(false)} />
+</Suspense></LoadErrorBoundary>
       )}
     </>
   );

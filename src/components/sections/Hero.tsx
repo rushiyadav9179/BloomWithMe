@@ -1,4 +1,5 @@
-﻿import { motion } from 'framer-motion';
+import { useVisibleAnimation } from '../../hooks/useVisibleAnimation';
+import { motion } from 'framer-motion';
 import { StarDoodle, HeartDoodle, TinyFlower, DaisyDoodle, ThreadLine, HandDrawnArrow } from '../doodles/Doodles';
 
 // Floating doodle elements
@@ -13,18 +14,18 @@ const floatingElements = [
   { component: 'flower', x: '92%', y: '38%', size: 22, delay: 0.6, duration: 5, petalColor: '#f4c430', centerColor: '#4a2c0a' },
 ];
 
-function FloatingEl({ el }: { el: typeof floatingElements[0] }) {
+function FloatingEl({ el, animationsEnabled }: { el: typeof floatingElements[0]; animationsEnabled: boolean }) {
   return (
     <motion.div
       className="absolute pointer-events-none select-none"
       style={{ left: el.x, top: el.y }}
-      animate={{
+      animate={animationsEnabled ? {
         y: [0, -14, -6, -14, 0],
         rotate: [0, 4, -2, 4, 0],
-      }}
+      } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
       transition={{
         duration: el.duration,
-        repeat: Infinity,
+        repeat: animationsEnabled ? Infinity : 0,
         delay: el.delay,
         ease: 'easeInOut',
       }}
@@ -42,8 +43,9 @@ function FloatingEl({ el }: { el: typeof floatingElements[0] }) {
 }
 
 export function Hero() {
+  const { animationRef, animationsEnabled } = useVisibleAnimation();
   return (
-    <section
+    <section ref={animationRef}
       id="hero"
       data-section="hero"
       className="relative min-h-svh flex items-center justify-center overflow-hidden bloom-background"
@@ -64,7 +66,7 @@ export function Hero() {
 
       {/* Floating decorative elements */}
       {floatingElements.map((el, i) => (
-        <FloatingEl key={i} el={el} />
+        <FloatingEl key={i} el={el} animationsEnabled={animationsEnabled} />
       ))}
 
       {/* Main content grid */}
@@ -193,7 +195,10 @@ export function Hero() {
 
               {/* Hero handmade bouquet */}
               <motion.img
-                src={`${import.meta.env.BASE_URL}images/hero-bouquet.png`}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                src={`${import.meta.env.BASE_URL}images/hero-bouquet.webp`}
                 alt="Handmade crochet sunflower bouquet"
                 className="absolute inset-0 z-10 w-full h-full object-contain p-5"
                 initial={{ opacity: 0, scale: 0.85, y: 20 }}
@@ -208,8 +213,8 @@ export function Hero() {
               {/* Handwritten annotation — top left */}
               <motion.div
                 className="absolute -top-4 -left-4 sm:-top-6 sm:-left-8 flex flex-col items-center z-20 pointer-events-none"
-                animate={{ rotate: [-3, 3, -3] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                animate={animationsEnabled ? { rotate: [-3, 3, -3] } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+                transition={{ duration: 4, repeat: animationsEnabled ? Infinity : 0, ease: 'easeInOut' }}
               >
                 <span
                   className="text-sm text-[#7a9e7e] bg-white/80 px-3 py-1 rounded-full border border-[#7a9e7e]/30 shadow-sm"
@@ -222,8 +227,8 @@ export function Hero() {
               {/* Handwritten annotation — bottom right */}
               <motion.div
                 className="absolute -bottom-4 -right-4 sm:-bottom-4 sm:-right-6 z-20 pointer-events-none"
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+                animate={animationsEnabled ? { y: [0, -6, 0] } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+                transition={{ duration: 3, repeat: animationsEnabled ? Infinity : 0, ease: 'easeInOut', delay: 1 }}
               >
                 <span
                   className="text-sm text-[#f97316] bg-[#FFE58F]/80 px-3 py-1 rounded-full border border-[#f97316]/20 shadow-sm"
@@ -236,15 +241,15 @@ export function Hero() {
               {/* Floating tiny decorations around circle */}
               <motion.div
                 className="absolute -top-3 right-8 z-20 pointer-events-none"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+                animate={animationsEnabled ? { rotate: 360 } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+                transition={{ duration: 20, repeat: animationsEnabled ? Infinity : 0, ease: 'linear' }}
               >
                 <StarDoodle size={20} color="#f4c430" />
               </motion.div>
               <motion.div
                 className="absolute bottom-6 -left-4 z-20 pointer-events-none"
-                animate={{ scale: [1, 1.3, 1] }}
-                transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+                animate={animationsEnabled ? { scale: [1, 1.3, 1] } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+                transition={{ duration: 2.5, repeat: animationsEnabled ? Infinity : 0, ease: 'easeInOut' }}
               >
                 <HeartDoodle size={18} color="#F9B8CE" />
               </motion.div>
@@ -281,8 +286,8 @@ export function Hero() {
             scroll to explore
           </span>
           <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+            animate={animationsEnabled ? { y: [0, 8, 0] } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+            transition={{ duration: 1.5, repeat: animationsEnabled ? Infinity : 0, ease: 'easeInOut' }}
           >
             <HandDrawnArrow size={32} color="#7c4a1e" direction="down" />
           </motion.div>

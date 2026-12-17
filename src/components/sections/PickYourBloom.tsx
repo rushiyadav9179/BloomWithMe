@@ -1,3 +1,4 @@
+import { useVisibleAnimation } from '../../hooks/useVisibleAnimation';
 import { CreationCard } from './CreationCard';
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
@@ -6,8 +7,9 @@ import type { BloomOption } from '../../lib/constants';
 import { TinyFlower, StarDoodle, HeartDoodle, DotPattern } from '../doodles/Doodles';
 
 export function PickYourBloom() {
+  const { animationRef, animationsEnabled } = useVisibleAnimation();
   const [selected, setSelected] = useState<BloomOption | null>(null);
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
   const relevantProducts = selected
@@ -25,35 +27,35 @@ export function PickYourBloom() {
     <section
       id="pick"
       data-section="pick-your-bloom"
-      ref={ref}
+      ref={(node) => { ref.current = node; animationRef.current = node; }}
       className="relative py-24 lg:py-32 overflow-hidden bg-gradient-to-br from-[#3B210C] via-[#5C3517] to-[#4A2C0A]"
     >
       {/* Floating decorations on dark bg */}
       <motion.div
         className="absolute top-8 left-12 opacity-20"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
+        animate={animationsEnabled ? { rotate: 360 } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+        transition={{ duration: 30, repeat: animationsEnabled ? Infinity : 0, ease: 'linear' }}
       >
         <TinyFlower size={60} petalColor="#f4c430" centerColor="#fde68a" />
       </motion.div>
       <motion.div
         className="absolute bottom-8 right-12 opacity-15"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
+        animate={animationsEnabled ? { rotate: -360 } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+        transition={{ duration: 25, repeat: animationsEnabled ? Infinity : 0, ease: 'linear' }}
       >
         <TinyFlower size={80} petalColor="#f9a8c9" centerColor="#f97316" />
       </motion.div>
       <motion.div
         className="absolute top-1/2 left-8 opacity-10"
-        animate={{ y: [0, -20, 0] }}
-        transition={{ duration: 5, repeat: Infinity }}
+        animate={animationsEnabled ? { y: [0, -20, 0] } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+        transition={{ duration: 5, repeat: animationsEnabled ? Infinity : 0 }}
       >
         <StarDoodle size={30} color="#fde68a" />
       </motion.div>
       <motion.div
         className="absolute top-1/3 right-16 opacity-10"
-        animate={{ scale: [1, 1.3, 1] }}
-        transition={{ duration: 3, repeat: Infinity }}
+        animate={animationsEnabled ? { scale: [1, 1.3, 1] } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+        transition={{ duration: 3, repeat: animationsEnabled ? Infinity : 0 }}
       >
         <HeartDoodle size={28} color="#f9a8c9" />
       </motion.div>

@@ -1,3 +1,4 @@
+import { LoadErrorBoundary } from './components/common/LoadErrorBoundary';
 import { useEffect, useState } from 'react';
 import './index.css';
 import { Navbar } from './components/layout/Navbar';
@@ -29,12 +30,30 @@ function App() {
       '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
     );
 
-    const update = () => setShowBee(media.matches);
+    let timer: number | undefined;
+
+    const update = () => {
+      window.clearTimeout(timer);
+
+      if (!media.matches) {
+        setShowBee(false);
+        return;
+      }
+
+      if (document.readyState === 'complete') {
+        timer = window.setTimeout(() => setShowBee(true), 1200);
+      }
+    };
 
     update();
+    window.addEventListener('load', update);
     media.addEventListener('change', update);
 
-    return () => media.removeEventListener('change', update);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('load', update);
+      media.removeEventListener('change', update);
+    };
   }, []);
 
   return (
@@ -46,7 +65,11 @@ function App() {
           movements and makes the 3D bee follow you all the way down the page!
       */}
       <div className="fixed inset-0 z-50 pointer-events-none overflow-hidden">
-        {showBee && <SplineFlower mode="bee-overlay" />}
+        {showBee && (
+          <LoadErrorBoundary silent>
+            <SplineFlower mode="bee-overlay" />
+          </LoadErrorBoundary>
+        )}
       </div>
 
       {/* Navigation */}

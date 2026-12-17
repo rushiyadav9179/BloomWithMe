@@ -1,18 +1,22 @@
-import { useRef, useState } from 'react';
+import { LoadErrorBoundary } from '../common/LoadErrorBoundary';
+import { useRef, useState, lazy, Suspense } from 'react';
 import { ZoomIn } from 'lucide-react';
-import { GalleryLightbox } from './GalleryLightbox';
+
 import { motion, useInView } from 'framer-motion';
 import { InstagramIcon } from '../icons/Icons';
 import { BRAND } from '../../lib/constants';
 import { TinyFlower, StarDoodle, DotPattern } from '../doodles/Doodles';
 
+const GalleryLightbox = lazy(() => import('./GalleryLightbox').then(module => ({ default: module.GalleryLightbox })));
+
+
 // All 5 images in a masonry layout
 const galleryItems = [
-  { image: `${import.meta.env.BASE_URL}images/bouquet-sunflower.png`, alt: 'Handmade sunflower bouquet', size: 'tall' },
-  { image: `${import.meta.env.BASE_URL}images/rakhi-sunshine.png`, alt: 'Sunshine rakhi and sunflower', size: 'normal' },
-  { image: `${import.meta.env.BASE_URL}images/keychain-evileye.png`, alt: 'Evil eye crochet keychain', size: 'normal' },
-  { image: `${import.meta.env.BASE_URL}images/bouquet-mixed.png`, alt: 'Mixed bloom bouquet', size: 'tall' },
-  { image: `${import.meta.env.BASE_URL}images/flowerpots.png`, alt: 'Colourful flower pots', size: 'normal' },
+  { image: `${import.meta.env.BASE_URL}images/bouquet-sunflower.webp`, alt: 'Handmade sunflower bouquet', size: 'tall' },
+  { image: `${import.meta.env.BASE_URL}images/rakhi-sunshine.webp`, alt: 'Sunshine rakhi and sunflower', size: 'normal' },
+  { image: `${import.meta.env.BASE_URL}images/keychain-evileye.webp`, alt: 'Evil eye crochet keychain', size: 'normal' },
+  { image: `${import.meta.env.BASE_URL}images/bouquet-mixed.webp`, alt: 'Mixed bloom bouquet', size: 'tall' },
+  { image: `${import.meta.env.BASE_URL}images/flowerpots.webp`, alt: 'Colourful flower pots', size: 'normal' },
 ];
 
 export function InstagramGallery() {
@@ -88,6 +92,7 @@ export function InstagramGallery() {
                 className="w-full object-cover block transition-transform duration-500 group-hover:scale-105"
                 style={{ aspectRatio: item.size === 'tall' ? '3/4' : '1/1' }}
                 loading="lazy"
+                decoding="async"
               />
 
               {/* Photo preview indicator */}
@@ -142,12 +147,14 @@ export function InstagramGallery() {
         </motion.div>
       </div>
       {activePhoto !== null && (
-        <GalleryLightbox
+        <LoadErrorBoundary><Suspense fallback={<div role="status" className="fixed bottom-6 right-6 z-[100] rounded-full bg-[#fff9ef] border border-[#f9b8ce] px-5 py-3 text-sm text-[#4a2c0a] shadow-lg">Loading...</div>}>
+<GalleryLightbox
           items={galleryItems}
           index={activePhoto}
           onChange={setActivePhoto}
           onClose={() => setActivePhoto(null)}
         />
+</Suspense></LoadErrorBoundary>
       )}
     </section>
   );

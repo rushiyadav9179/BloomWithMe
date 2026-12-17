@@ -88,7 +88,7 @@ export function BloomStory() {
           The tree sits behind everything.
       ===================================================== */}
 
-      <motion.div
+      <motion.img
         className="
           absolute
           pointer-events-none
@@ -104,14 +104,18 @@ export function BloomStory() {
           lg:w-[820px]
           lg:h-[920px]
 
-          
-          bg-contain
-          bg-no-repeat
-          bg-right-top
+
+          object-contain
+
+          object-right-top
 
           opacity-[0.65]
         "
-          style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/bloom-tree.png)` }}
+          src={`${import.meta.env.BASE_URL}images/bloom-tree.webp`}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        fetchPriority="low"
         initial={{
           opacity: 0,
           x: 60,

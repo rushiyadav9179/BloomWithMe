@@ -1,3 +1,4 @@
+import { useVisibleAnimation } from '../../hooks/useVisibleAnimation';
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
@@ -21,6 +22,7 @@ const customTags = [
 ];
 
 export function CustomCreations() {
+  const { animationRef, animationsEnabled } = useVisibleAnimation();
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [details, setDetails] = useState('');
   const [budget, setBudget] = useState('');
@@ -51,29 +53,29 @@ export function CustomCreations() {
       window.alert('Unable to copy automatically. Please copy the request preview manually.');
     }
   }
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
     <section
       id="custom"
       data-section="custom-creations"
-      ref={ref}
+      ref={(node) => { ref.current = node; animationRef.current = node; }}
       className="relative py-24 lg:py-32 overflow-hidden"
       style={{ background: 'linear-gradient(135deg, #fdf8f0 0%, #fef3c7 50%, #fce4ef 100%)' }}
     >
       {/* Decorative background flowers */}
       <motion.div
         className="absolute top-8 right-8 opacity-10"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
+        animate={animationsEnabled ? { rotate: 360 } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+        transition={{ duration: 40, repeat: animationsEnabled ? Infinity : 0, ease: 'linear' }}
       >
         <TinyFlower size={120} petalColor="#f4c430" centerColor="#7c4a1e" />
       </motion.div>
       <motion.div
         className="absolute bottom-8 left-8 opacity-10"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 35, repeat: Infinity, ease: 'linear' }}
+        animate={animationsEnabled ? { rotate: -360 } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+        transition={{ duration: 35, repeat: animationsEnabled ? Infinity : 0, ease: 'linear' }}
       >
         <DaisyDoodle size={100} petalColor="#fff" centerColor="#f4c430" />
       </motion.div>

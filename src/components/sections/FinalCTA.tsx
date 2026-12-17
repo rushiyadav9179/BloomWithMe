@@ -1,3 +1,4 @@
+import { useVisibleAnimation } from '../../hooks/useVisibleAnimation';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
@@ -43,14 +44,15 @@ const petals = [
 ];
 
 export function FinalCTA() {
-  const ref = useRef<HTMLDivElement>(null);
+  const { animationRef, animationsEnabled } = useVisibleAnimation();
+  const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
     <section
       id="final-cta"
       data-section="final-cta"
-      ref={ref}
+      ref={(node) => { ref.current = node; animationRef.current = node; }}
       className="relative py-24 lg:py-36 overflow-hidden"
       style={{ background: 'linear-gradient(145deg, #FFE58F 0%, #FFF9EF 45%, #FCE4EF 100%)' }}
     >
@@ -60,12 +62,12 @@ export function FinalCTA() {
           key={i}
           className="absolute pointer-events-none"
           style={{ left: p.x, top: p.y }}
-          animate={{
+          animate={animationsEnabled ? {
             y: [0, -20, 0],
             rotate: [0, 15, -15, 0],
             opacity: [0.4, 0.9, 0.4],
-          }}
-          transition={{ duration: 4 + i, repeat: Infinity, delay: p.delay, ease: 'easeInOut' }}
+          } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+          transition={{ duration: 4 + i, repeat: animationsEnabled ? Infinity : 0, delay: p.delay, ease: 'easeInOut' }}
         >
           {i % 3 === 0 ? (
             <TinyFlower size={p.size} petalColor={p.color} centerColor="#4a2c0a" />
@@ -87,8 +89,8 @@ export function FinalCTA() {
           transition={{ duration: 1.2, delay: 0.2, type: 'spring', stiffness: 120, damping: 12 }}
         >
           <motion.div
-            animate={{ rotate: [0, 5, -5, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+            animate={animationsEnabled ? { rotate: [0, 5, -5, 0] } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+            transition={{ duration: 6, repeat: animationsEnabled ? Infinity : 0, ease: 'easeInOut' }}
           >
             <BigFlower />
           </motion.div>

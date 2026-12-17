@@ -1,9 +1,13 @@
+import { LoadErrorBoundary } from '../common/LoadErrorBoundary';
 import { motion, useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { useRef, useState, lazy, Suspense } from 'react';
 import type { Product } from '../../lib/constants';
 import { StarDoodle, HeartDoodle, TinyFlower } from '../doodles/Doodles';
 import { ShoppingBag } from 'lucide-react';
-import { ProductQuickView } from './ProductQuickView';
+
+const ProductQuickView = lazy(() => import('./ProductQuickView').then(module => ({ default: module.ProductQuickView })));
+
+
 
 interface CreationCardProps {
   product: Product;
@@ -65,6 +69,7 @@ export function CreationCard({ product, index }: CreationCardProps) {
             whileHover={{ scale: 1.08 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
             loading="lazy"
+                decoding="async"
           />
           </button>
 
@@ -141,10 +146,12 @@ export function CreationCard({ product, index }: CreationCardProps) {
     </motion.div>
 
     {showQuickView && (
-      <ProductQuickView
+      <LoadErrorBoundary><Suspense fallback={<div role="status" className="fixed bottom-6 right-6 z-[100] rounded-full bg-[#fff9ef] border border-[#f9b8ce] px-5 py-3 text-sm text-[#4a2c0a] shadow-lg">Loading...</div>}>
+<ProductQuickView
         product={product}
         onClose={() => setShowQuickView(false)}
       />
+</Suspense></LoadErrorBoundary>
     )}
     </>
   );
