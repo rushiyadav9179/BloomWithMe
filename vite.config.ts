@@ -8,7 +8,7 @@ export default defineConfig({
     tailwindcss(),
   ],
 
-  base: '/BloomWithMe/',
+  base: process.env.VERCEL === '1' ? '/' : '/BloomWithMe/',
 
   server: {
     port: 5173,
